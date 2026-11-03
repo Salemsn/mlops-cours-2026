@@ -1,0 +1,22 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: .venv/bin/python -m src.download
+    deps:
+    - path: dataset.yaml
+      hash: md5
+      md5: a9d8c00516b67d19fef2f4a049033380
+      size: 2605
+    - path: src/dataset_config.py
+      hash: md5
+      md5: 3dfbc7152adfcc892ce94654d08a25e0
+      size: 8225
+    - path: src/download.py
+      hash: md5
+      md5: 95ded8e7d259accd28bdc0080e1fd3e5
+      size: 6077
+    outs:
+    - path: data/raw/dataset.csv
+      hash: md5
+      md5: 24b8e38b9c8688d495afc8eb5cb40127
+      size: 139022

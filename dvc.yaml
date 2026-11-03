@@ -1,0 +1,9 @@
+stages:
+  download:
+    cmd: .venv/bin/python -m src.download
+    deps:
+    - dataset.yaml
+    - src/dataset_config.py
+    - src/download.py
+    outs:
+    - data/raw/dataset.csv
