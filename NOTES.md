@@ -7,3 +7,4 @@
 - Même cluster (remote déjà rempli) : `dvc pull` puis `dvc repro` (tout est « skipping »).
 - Autre cluster (remote vide) : `dvc repro` puis `dvc push` ; ne pas commiter le `dvc.lock`
   régénéré (seul le hash du modèle change).
+# Mes notes du cours MLOps
