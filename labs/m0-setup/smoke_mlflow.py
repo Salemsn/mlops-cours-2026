@@ -1,34 +1,21 @@
+# Fichier : labs/m0-setup/smoke_mlflow.py
+"""Smoke test MLflow : logge un run (paramètre, métriques, artefact) sur le serveur."""
 
 import os
-import tempfile
-from pathlib import Path
 
 import mlflow
 
+# Serveur MLflow du cluster, exposé sur le poste par `make pf` (voir .env).
+mlflow.set_tracking_uri(os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5000"))
+mlflow.set_experiment("smoke-test")
 
-def main():
-    mlflow.set_tracking_uri(
-        os.environ["MLFLOW_TRACKING_URI"]
-    )
-
-    mlflow.set_experiment("smoke-test")
-
-    with mlflow.start_run(run_name="hello-mlops"):
-        mlflow.log_metric("accuracy", 0.42)
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            file_path = Path(temp_dir) / "hello.txt"
-            file_path.write_text(
-                "Hello MLOps! Lab 0 smoke test.\n",
-                encoding="utf-8",
-            )
-
-            mlflow.log_artifact(str(file_path))
-
-        print("Run MLflow créé avec succès.")
-        print("Métrique : accuracy = 0.42")
-        print("Artefact : hello.txt")
-
-
-if __name__ == "__main__":
-    main()
+with mlflow.start_run(run_name="hello-mlops") as run:
+    mlflow.log_param("framework", "scikit-learn")
+    mlflow.log_metric("accuracy", 0.42)
+    mlflow.log_metric("loss", 1.337)
+    # L'artefact passe par le serveur MLflow (mode proxy) jusqu'au bucket S3
+    # mlflow-artifacts : le client n'a besoin d'aucun identifiant S3.
+    mlflow.log_text("hello mlops\n", "hello.txt")
+    print("Run logged successfully.")
+    print(f"run_id       : {run.info.run_id}")
+    print(f"artifact_uri : {run.info.artifact_uri}")
