@@ -20,8 +20,8 @@ partagés : seuls l'orchestration et le transport des artefacts diffèrent.
 |---|---|---|
 | Installation de zéro (min) | > 60 (images > 1 Go, coupures réseau, DNS des nœuds à corriger) | ≈ 35 (dont ≈ 30 de téléchargement des images) |
 | Temps jusqu'au premier run réussi (min) | ≈ 15 (dont blocage DNS du registry local) | ≈ 18 (UI en IPv6 cassée, bug du KubernetesPodOperator) |
-| Durée d'un run complet (min) | 4.2 | 1,1 |
-| Relance avec les mêmes paramètres (min) | 1.8 (3 steps data en cache) | 1,1 (pas de cache : tout est rejoué) |
+| Durée d'un run complet (min) | 13.0 (dont ≈ 8 min de blocage DNS du registry) | 1,1 |
+| Relance avec les mêmes paramètres (min) | 2.0 (3 steps data en cache) | 1,1 (pas de cache : tout est rejoué) |
 | Hot-reload : modifier un step et voir le résultat (min) | non chronométré : recompiler + uploader une version (≈ 1) ; nouvelle image si `src/` change | non chronométré : DAG rechargé en ≤ 0,5 ; nouvelle image si `src/` change |
 | Lignes de code propres à l'orchestrateur | 284 (`components.py` 194 + `scoring_pipeline.py` 90) | 71 (`scoring_dag.py`) |
 | Mémoire consommée par l'outil (Go, `docker stats`) | ≈ 5.4 (cluster kind entier : KFP + MLflow + S3) | ≈ 2.1 (conteneurs Airflow) |
