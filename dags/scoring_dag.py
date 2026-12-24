@@ -59,8 +59,8 @@ with DAG(
     ingest = stage("ingest", "src.download", retries=3)  # source externe : retries
     validate = stage("validate", "src.validate_data", memory="512Mi")
     prepare = stage("prepare", "src.prepare")
-    train = stage("train", "src.train", xcom=True, memory="2Gi")
-    evaluate = stage("evaluate", "src.evaluate", xcom=True)
+    train = stage("train", "src.train", xcom=True, memory="2Gi", retries=1)
+    evaluate = stage("evaluate", "src.evaluate", xcom=True, retries=1)
     register = stage(
         "register",
         "src.promote",
