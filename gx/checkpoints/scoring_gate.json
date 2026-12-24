@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "name": "data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    }
+  ],
+  "id": "21c67eee-e1a5-48d0-800a-fdf30c53fd5b",
+  "name": "scoring_gate",
+  "result_format": {
+    "result_format": "SUMMARY"
+  },
+  "validation_definitions": [
+    {
+      "id": "ad46ccb5-c0a9-4624-ab1e-d46811bf58f8",
+      "name": "scoring_contract"
+    }
+  ]
+}
