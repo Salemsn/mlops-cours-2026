@@ -49,3 +49,10 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Fait :** images `scoring-api` construites : naïve 1,55 Go, BentoML 980 Mo, optimisée 300 Mo ; `1.0.0` poussée dans le registry local ; pickle piégé détecté par ModelScan ; `check-m4` à 16/16.
 - **Bloqué / appris :** `save_model.py` et `make_pickles.py` demandent la version 8 du modèle, propre au registre de Salem : exécutés avec mon champion, après comparaison de ses prédictions avec l'ONNX.
 - **Prochaine étape :** rejouer le Lab 5 (serving).
+
+## S7 — 2027-01-02 — Lab 5 : rejeu sur le cluster de Meriem
+
+- **Pilote / copilote :** @meryemraboudi (rejeu) / @Salemsn (auteur du Lab 5, #8)
+- **Fait :** KServe installé, `scoring-api` déployée de 0 à 5 pods ; canary 2.0.0 à 10 % (180/20 sur 200 requêtes), puis promue à 100 % ; `check-m5` à 14/14.
+- **Bloqué / appris :** `make kserve` s'arrêtait sur un template LLM refusé par KServe 0.21.0 (script corrigé) ; réveil depuis zéro pod en 8,0 s, contre 0,013 s à chaud.
+- **Prochaine étape :** relire la PR du Lab 6 de Salem.
