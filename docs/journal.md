@@ -42,3 +42,10 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Fait :** 3 gates testés en local, puis sur Kubeflow ; `scoring-bad-data-test` bloqué par `validate-data`, `scoring-drift-demo` réussi ; rapports HTML récupérés ; `check-m3` à 20/20.
 - **Bloqué / appris :** une clientèle qui a changé respecte le contrat de données mais échoue au contrôle de drift ; la p-value seule signalait 2 colonnes sans drift simulé, d'où l'usage du PSI.
 - **Prochaine étape :** rejouer le Lab 4 (packaging).
+
+## S6 — 2027-01-02 — Lab 4 : rejeu sur le poste de Meriem
+
+- **Pilote / copilote :** @meryemraboudi (rejeu) / @Salemsn (auteur du Lab 4, #7)
+- **Fait :** images `scoring-api` construites : naïve 1,55 Go, BentoML 980 Mo, optimisée 300 Mo ; `1.0.0` poussée dans le registry local ; pickle piégé détecté par ModelScan ; `check-m4` à 16/16.
+- **Bloqué / appris :** `save_model.py` et `make_pickles.py` demandent la version 8 du modèle, propre au registre de Salem : exécutés avec mon champion, après comparaison de ses prédictions avec l'ONNX.
+- **Prochaine étape :** rejouer le Lab 5 (serving).
