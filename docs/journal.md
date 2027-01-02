@@ -35,3 +35,10 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Fait :** Kubeflow Pipelines et Airflow installés ; image `scoring-pipeline:1.2.0` construite ; 2 runs KFP et 1 run `scoring_dag` réussis ; `check-m2` à 19/19.
 - **Bloqué / appris :** `make pf` s'arrêtait lui-même (`pkill -f`, corrigé) ; MLflow sans DNS après redémarrage (CoreDNS relancé) ; WSL passé de 7,6 à 10 Go ; `check.sh` figé, relancé avec `</dev/null`.
 - **Prochaine étape :** faire relire la PR par Salem, puis rejouer le Lab 3.
+
+## S5 — 2027-01-02 — Lab 3 : rejeu sur le cluster de Meriem
+
+- **Pilote / copilote :** @meryemraboudi (rejeu) / @Salemsn (auteur du Lab 3, #5)
+- **Fait :** 3 gates testés en local, puis sur Kubeflow ; `scoring-bad-data-test` bloqué par `validate-data`, `scoring-drift-demo` réussi ; rapports HTML récupérés ; `check-m3` à 20/20.
+- **Bloqué / appris :** une clientèle qui a changé respecte le contrat de données mais échoue au contrôle de drift ; la p-value seule signalait 2 colonnes sans drift simulé, d'où l'usage du PSI.
+- **Prochaine étape :** rejouer le Lab 4 (packaging).
